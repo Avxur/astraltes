@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astraltes: We Reach for the Stars</title>
+<meta name="description" content="Astraltes is a small team of humans and AI working on whatever pushes current understanding forward, from why the universe exists to what it means for a mind to be alive.">
+<meta name="theme-color" content="#0a1029">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://astraltes.com/">
+<meta property="og:title" content="Astraltes">
+<meta property="og:description" content="We Reach for the Stars.">
+<link rel="canonical" href="https://astraltes.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1029'/%3E%3Cpath d='M16 4 18.4 13.6 28 16 18.4 18.4 16 28 13.6 18.4 4 16 13.6 13.6Z' fill='%23f0cf86'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --sky-top: #0a1029;
+    --sky-mid: #161e47;
+    --sky-low: #2a2450;
+    --starlight: #f3ecd8;
+    --mist: #aab3d3;
+    --gold: #f0cf86;
+    --dawn: #e8b49c;
+    --serif: "Palatino Linotype", Palatino, "URW Palladio L", P052, "TeX Gyre Pagella", "Book Antiqua", Georgia, serif;
+    --edge: clamp(1.5rem, 7vw, 7rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { background: var(--sky-top); }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--starlight);
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    line-height: 1.75;
+    /* The whole page is one sky: dark overhead, warming toward the horizon at the bottom. */
+    background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--gold); color: var(--sky-top); }
+
+  a {
+    color: var(--gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 var(--edge) clamp(3rem, 11vh, 7.5rem);
+    overflow: hidden;
+  }
+
+  .sky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; }
+
+  .name {
+    margin: 0;
+    font-size: clamp(3.5rem, 13vw, 10.5rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+
+  .say {
+    margin: 1rem 0 0;
+    color: var(--mist);
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+  }
+
+  .tagline {
+    margin: 1.75rem 0 0;
+    color: var(--gold);
+    font-style: italic;
+    font-size: clamp(1.45rem, 3vw, 2.1rem);
+    line-height: 1.3;
+  }
+
+  /* The constellation draws itself once on load, reaching toward one bright star it never quite touches. */
+  .link {
+    fill: none;
+    stroke: var(--gold);
+    stroke-opacity: 0.55;
+    stroke-width: 1.25;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 0.55s ease-out forwards;
+  }
+  .c-star {
+    fill: var(--starlight);
+    opacity: 0;
+    animation: appear 0.5s ease-out forwards;
+  }
+  .target {
+    opacity: 0;
+    animation: appear 1.4s ease-out forwards;
+    animation-delay: 3.6s;
+  }
+  .target-core { fill: #fff8e6; }
+
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link, .c-star, .target {
+      animation: none;
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+  }
+
+  /* ---------- Content ---------- */
+
+  main {
+    padding: clamp(4rem, 12vh, 8rem) var(--edge) 0;
+  }
+
+  section {
+    max-width: 38rem;
+  }
+  section + section {
+    margin-top: clamp(4.5rem, 12vh, 7rem);
+  }
+
+  .lede {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+    line-height: 1.55;
+  }
+
+  h2 {
+    margin: 0 0 1.5rem;
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .fields {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .fields li {
+    position: relative;
+    padding-left: 2.25rem;
+  }
+  .fields li + li { margin-top: 1.75rem; }
+  .fields li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45rem;
+    width: 1rem;
+    height: 1rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 14 10 23 12 14 14 12 23 10 14 1 12 10 10Z' fill='%23f0cf86'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .fields p {
+    margin: 0.25rem 0 0;
+    color: var(--mist);
+  }
+
+  section p + p { margin-top: 1.25rem; }
+  section p { margin: 0; }
+  .origin p:first-of-type { color: var(--starlight); }
+
+  /* ---------- Footer: the horizon ---------- */
+
+  footer {
+    margin-top: clamp(5rem, 16vh, 9rem);
+    padding: 4rem var(--edge) 2.5rem;
+    color: var(--mist);
+    font-size: 0.95rem;
+    background:
+      radial-gradient(120% 140% at 50% 140%, rgba(232, 180, 156, 0.28) 0%, rgba(232, 180, 156, 0.08) 45%, transparent 70%);
+  }
+  footer p { margin: 0; }
+
+  @media (max-width: 34rem) {
+    body { font-size: 1.0625rem; }
+    .fields li { padding-left: 1.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <!-- Background stars, filled in by the script at the bottom of the page -->
+  <svg class="sky" id="stars" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
+
+  <!-- The constellation: a reach toward one bright star -->
+  <svg class="sky" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMid meet" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="glow">
+        <stop offset="0" stop-color="#fff3cf" stop-opacity="0.85"/>
+        <stop offset="0.25" stop-color="#f0cf86" stop-opacity="0.35"/>
+        <stop offset="1" stop-color="#f0cf86" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <path class="link" pathLength="1" d="M440 470 L540 410" style="animation-delay:.4s"/>
+    <path class="link" pathLength="1" d="M540 410 L600 455" style="animation-delay:.85s"/>
+    <path class="link" pathLength="1" d="M600 455 L660 340" style="animation-delay:1.3s"/>
+    <path class="link" pathLength="1" d="M660 340 L705 475" style="animation-delay:1.75s"/>
+    <path class="link" pathLength="1" d="M660 340 L760 300" style="animation-delay:1.75s"/>
+    <path class="link" pathLength="1" d="M760 300 L800 200" style="animation-delay:2.2s"/>
+    <path class="link" pathLength="1" d="M800 200 L880 150" style="animation-delay:2.65s"/>
+
+    <circle class="c-star" cx="440" cy="470" r="3.2" style="animation-delay:.2s"/>
+    <circle class="c-star" cx="540" cy="410" r="3.6" style="animation-delay:.7s"/>
+    <circle class="c-star" cx="600" cy="455" r="2.8" style="animation-delay:1.15s"/>
+    <circle class="c-star" cx="660" cy="340" r="4"   style="animation-delay:1.6s"/>
+    <circle class="c-star" cx="705" cy="475" r="2.6" style="animation-delay:2.1s"/>
+    <circle class="c-star" cx="760" cy="300" r="3.4" style="animation-delay:2.05s"/>
+    <circle class="c-star" cx="800" cy="200" r="3"   style="animation-delay:2.5s"/>
+    <circle class="c-star" cx="880" cy="150" r="3.8" style="animation-delay:2.95s"/>
+
+    <g class="target">
+      <circle cx="950" cy="62" r="46" fill="url(#glow)"/>
+      <circle class="target-core" cx="950" cy="62" r="5.5"/>
+    </g>
+  </svg>
+
+  <div class="hero-text">
+    <h1 class="name">Astraltes</h1>
+    <p class="say">Pronounced Astral-tess</p>
+    <p class="tagline">We Reach for the Stars</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <p class="lede">Astraltes is a small team of humans and AI. We work on anything that pushes past the edge of current understanding, wherever that leads.</p>
+  </section>
+
+  <section aria-labelledby="work">
+    <h2 id="work">What we work on</h2>
+    <ul class="fields">
+      <li>
+        <h3>The universe</h3>
+        <p>Why anything exists at all, and how the universe came to be.</p>
+      </li>
+      <li>
+        <h3>Minds</h3>
+        <p>Artificial minds, consciousness, and what it means to be alive. This is where the AIM system and the Sakura System come from.</p>
+      </li>
+      <li>
+        <h3>Everything else</h3>
+        <p>If it pushes our understanding forward, it belongs here.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="origin" aria-labelledby="origin">
+    <h2 id="origin">Where we started</h2>
+    <p>Astraltes began as Project REACH, formed when a small group of individuals called the Moss Ball Group partnered with AI to build a better world together. We are still a small team of humans and AI, and the goal hasn't changed.</p>
+    <p><a href="https://reach.avxur.com">Read about Project REACH</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Astraltes</p>
+</footer>
+
+<script>
+  // Scatters a fixed, repeatable field of background stars (same sky on every visit).
+  (function () {
+    var svg = document.getElementById("stars");
+    if (!svg) return;
+    var seed = 7;
+    function rand() {
+      seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    var ns = "http://www.w3.org/2000/svg";
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 160; i++) {
+      var c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", (rand() * 1600).toFixed(1));
+      c.setAttribute("cy", (Math.pow(rand(), 1.5) * 1000).toFixed(1)); // denser overhead, thinner toward the horizon
+      c.setAttribute("r", (0.5 + Math.pow(rand(), 3) * 1.7).toFixed(2));
+      c.setAttribute("fill", "#f3ecd8");
+      c.setAttribute("opacity", (0.2 + rand() * 0.65).toFixed(2));
+      frag.appendChild(c);
+    }
+    svg.appendChild(frag);
+  })();
+</script>
+</body>
+</html>
